@@ -1,0 +1,38 @@
+services:
+
+  mysql8:
+    image: mysql:8.0
+    container_name: crud-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: courses
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql8_data:/var/lib/mysql
+
+  backend:
+    image: crud-spring
+    container_name: crud-spring
+    depends_on:
+      - mysql8
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://crud-mysql:3306/courses
+      SPRING_DATASOURCE_USERNAME: app
+      SPRING_DATASOURCE_PASSWORD: app123
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: crud-angular
+    container_name: crud-angular
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  mysql8_data:
