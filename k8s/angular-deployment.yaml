@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crud-angular
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: crud-angular
+  template:
+    metadata:
+      labels:
+        app: crud-angular
+    spec:
+      containers:
+      - name: crud-angular
+        image: chienpm1/crud-angular:latest
+        ports:
+        - containerPort: 80

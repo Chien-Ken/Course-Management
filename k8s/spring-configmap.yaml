@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: spring-config
+data:
+
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/courses
+
+  SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+  SPRING_JPA_SHOW_SQL: "true"

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crud-spring
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: crud-spring
+
+  template:
+
+    metadata:
+      labels:
+        app: crud-spring
+
+    spec:
+
+      containers:
+
+      - name: crud-spring
+
+        image: chienpm1/crud-spring:latest
+
+        ports:
+
+        - containerPort: 8080
+
+        envFrom:
+
+        - configMapRef:
+            name: spring-config
+
+        - secretRef:
+            name: spring-secret
+
+        
